@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- All text on this page comes from lab-info.js. You don't need to edit this file. -->
+  <title>Marine Ecology Technology Hub | UCLA Geography</title>
+  <meta name="description" content="A UCLA Geography lab studying kelp forests, mangroves and other coastal ecosystems using satellite, aerial and drone imagery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="edit-error" hidden></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" data-lab="name"></a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#tools">How We Work</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#alumni">Former Members</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-text">
+    <p class="eyebrow" data-lab="topLine"></p>
+    <h1 data-lab="name"></h1>
+    <p class="affil" data-lab="tagline"></p>
+  </div>
+</header>
+
+<section id="research">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">About the lab</p>
+      <h2>Research &amp; ongoing work</h2>
+      <p data-lab="research"></p>
+      <ol class="focus" id="focus"></ol>
+      <ul class="tags" id="topics"></ul>
+    </div>
+    <img src="images/kelp-fronds.jpg" alt="Aerial view of giant kelp fronds floating in turquoise water">
+  </div>
+</section>
+
+<figure class="band" style="background-image:url('images/drone-m300-flying.jpg'); background-position: center center; background-attachment: scroll; height: auto; aspect-ratio: 2.1 / 1; max-height: 720px; min-height: 280px" role="img" aria-label="A lab survey drone in flight">
+  <figcaption>One of our survey drones in flight</figcaption>
+</figure>
+
+<!-- How we work: drones, satellites, underwater ROVs (text is in lab-info.js) -->
+<section id="tools" class="tools">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">How we work</p>
+      <h2>Eyes in the sky and below the surface</h2>
+      <div id="tool-list"></div>
+    </div>
+    <div class="tool-photos">
+      <img src="images/drone-mavic-landing-pad.jpg" alt="A lab drone resting on its landing pad on the sand">
+      <img src="images/rov.jpg" alt="The lab's underwater ROV floating at the surface, tethered by a yellow cable">
+    </div>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap">
+    <p class="kicker">People</p>
+    <h2>Meet the lab</h2>
+    <div class="people" id="members"></div>
+  </div>
+</section>
+
+<figure class="band" style="background-image:url('images/kelp-coastline.jpg'); background-position: center 30%; background-attachment: scroll; height: auto; aspect-ratio: 2.1 / 1; max-height: 720px; min-height: 280px" role="img" aria-label="Drone view of a kelp forest along the coast, with waves breaking near the shore">
+  <figcaption>Kelp forest along the coast</figcaption>
+</figure>
+
+<section id="alumni" class="alt">
+  <div class="wrap">
+    <p class="kicker">Alumni</p>
+    <h2>Former lab members</h2>
+    <p class="lede">Where our former students and postdocs are now.</p>
+    <ul class="alumni" id="former"></ul>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <p class="kicker">Open data</p>
+    <h2>Data sets</h2>
+    <p class="lede">Data products developed by the lab and our collaborators, free to explore and download.</p>
+    <div class="cards" id="datasets"></div>
+  </div>
+</section>
+
+<section id="publications" class="alt">
+  <div class="wrap">
+    <p class="kicker">Publications</p>
+    <h2>Selected publications</h2>
+    <ol class="pubs" id="pubs-featured"></ol>
+    <div id="pubs-auto-wrap" hidden>
+      <h3 class="pubs-sub">Recent first-author papers by lab members</h3>
+      <p class="lede">This list updates automatically from OpenAlex.</p>
+      <ol class="pubs" id="pubs-auto"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="partners-section">
+  <div class="wrap">
+    <p class="kicker">Support</p>
+    <h2>Funding &amp; partners</h2>
+    <p class="lede" data-lab="partnersText"></p>
+    <div class="partners" id="partners"></div>
+  </div>
+</section>
+
+<section id="contact" class="join">
+  <div class="wrap">
+    <p class="kicker" style="color:#e9cf8f">Contact us</p>
+    <h2>Get in touch</h2>
+    <p data-lab="joinText"></p>
+    <a class="btn" id="contact-btn" href="#">Contact the lab</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong data-lab="name"></strong><br>
+      <span data-lab="address"></span>
+    </div>
+    <div>
+      <a href="https://geog.ucla.edu" target="_blank" rel="noopener">UCLA Geography</a> ·
+      <a href="https://www.ioes.ucla.edu" target="_blank" rel="noopener">Institute of the Environment &amp; Sustainability</a>
+    </div>
+  </div>
+</footer>
+
+<script src="lab-info.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
