@@ -1,0 +1,198 @@
+/* Marine Ecology Technology Hub Lab — simple static site styles */
+:root {
+  --ink: #12302f;
+  --ink-soft: #3f5a58;
+  --sea: #0f7c78;
+  --sea-dark: #0a4f4d;
+  --kelp: #8a6a2b;
+  --sand: #f6f3ec;
+  --line: #e2ddd1;
+  --max: 1100px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-feature-settings: "calt";
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: #fff;
+}
+h1, h2, h3 { font-family: "Inter", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 .5em; }
+h2 { font-size: 2.1rem; }
+h3 { font-size: 1.2rem; }
+a { color: var(--sea); }
+a:hover { color: var(--sea-dark); }
+img { max-width: 100%; display: block; }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: var(--max); margin: 0 auto; padding: .7rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand { font-family: "Inter", system-ui, sans-serif; font-weight: 700; letter-spacing: -0.01em; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 0; padding: 0; font-size: .95rem; }
+.nav a { text-decoration: none; color: var(--ink-soft); }
+.nav a:hover { color: var(--sea); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: min(88vh, 780px);
+  display: flex; align-items: flex-end;
+  background: url("images/kelp-canopy-turquoise.jpg") center/cover no-repeat;
+  color: #fff;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5,30,30,.05) 30%, rgba(5,30,30,.75) 100%);
+}
+.hero-text { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 4rem 1.25rem; width: 100%; }
+.hero .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .85rem; opacity: .9; margin: 0 0 .6rem; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); margin-bottom: .3em; }
+.hero .affil { font-size: 1.2rem; max-width: 40rem; margin: 0; opacity: .95; }
+
+/* ---------- Sections ---------- */
+section { padding: 5rem 1.25rem; }
+.wrap { max-width: var(--max); margin: 0 auto; }
+.alt { background: var(--sand); }
+.lede { font-size: 1.15rem; color: var(--ink-soft); max-width: 46rem; }
+.kicker { color: var(--kelp); text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 700; margin: 0 0 .4rem; }
+
+/* Research: text + photo side by side */
+.split { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+.split img { border-radius: 6px; aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; margin: 1.5rem 0 0; }
+.tags li { background: #e6f2f0; color: var(--sea-dark); border-radius: 99px; padding: .25rem .8rem; font-size: .9rem; }
+
+/* Full-width photo band */
+.band {
+  margin: 0;
+  height: min(55vh, 520px); min-height: 320px;
+  background-position: center; background-size: cover; background-attachment: fixed;
+  position: relative;
+}
+.band figcaption {
+  position: absolute; right: 1rem; bottom: .8rem;
+  color: #fff; font-size: .8rem; opacity: .85; text-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+@media (hover: none) { .band { background-attachment: scroll; } }
+
+/* People */
+.people { display: grid; gap: 2rem; margin-top: 2.5rem; }
+.person { display: grid; grid-template-columns: 150px 1fr; gap: 1.5rem; align-items: start; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+.person:last-child { border-bottom: 0; }
+.person img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; background: #d9ece9; }
+.person h3 { margin: 0; }
+.person .role { color: var(--kelp); font-weight: 600; margin: .1rem 0 .6rem; font-size: .95rem; }
+.person p { margin: 0 0 .5rem; }
+.person .links { font-size: .9rem; }
+
+/* Former members */
+.alumni { columns: 2; column-gap: 3rem; padding: 0; list-style: none; margin-top: 2rem; }
+.alumni li { break-inside: avoid; padding: .9rem 0; border-bottom: 1px solid var(--line); display: flex; gap: 1rem; align-items: center; }
+.alumni img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; background: #d9ece9; }
+.alumni strong { display: block; }
+.alumni span { color: var(--ink-soft); font-size: .95rem; }
+
+/* Data sets */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.card img { aspect-ratio: 16/9; object-fit: cover; width: 100%; }
+.card .body { padding: 1.3rem 1.4rem 1.5rem; flex: 1; display: flex; flex-direction: column; }
+.card p { flex: 1; color: var(--ink-soft); margin: 0 0 1rem; }
+.card.placeholder { border-style: dashed; background: transparent; }
+.btn {
+  display: inline-block; align-self: flex-start;
+  background: var(--sea); color: #fff; text-decoration: none;
+  padding: .55rem 1.1rem; border-radius: 5px; font-weight: 600; font-size: .95rem;
+}
+.btn:hover { background: var(--sea-dark); color: #fff; }
+
+/* Join */
+.join {
+  position: relative; color: #fff; text-align: center;
+  background: url("images/kelp-bed.jpg") center/cover no-repeat;
+}
+.join::before { content: ""; position: absolute; inset: 0; background: rgba(6,40,40,.68); }
+.join .wrap { position: relative; max-width: 44rem; }
+.join p { font-size: 1.15rem; }
+.join a:not(.btn) { color: #bff0ea; }
+.join .btn { background: #fff; color: var(--sea-dark); margin-top: 1rem; }
+
+/* Footer */
+footer { background: var(--ink); color: #c9d6d4; padding: 2.5rem 1.25rem; font-size: .9rem; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+footer a { color: #fff; }
+
+/* Small screens */
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  section { padding: 3.5rem 1.25rem; }
+  .split { grid-template-columns: 1fr; gap: 2rem; }
+  .person { grid-template-columns: 1fr; }
+  .person img { width: 120px; height: 120px; }
+  .alumni { columns: 1; }
+  .nav ul { gap: .8rem; font-size: .88rem; }
+}
+
+/* Logo (set logo: "" in lab-info.js) */
+.brand { display: inline-flex; align-items: center; gap: .6rem; }
+.brand img { height: 44px; width: auto; }
+.hero-logo { height: 90px; width: auto; margin-bottom: 1rem; }
+
+/* Friendly notices */
+.soon { color: var(--ink-soft); font-style: italic; }
+#edit-error {
+  background: #fff4d6; color: #5a4300; border-bottom: 2px solid #e2b340;
+  padding: 1rem 1.25rem; font-weight: 600; text-align: center;
+}
+
+/* ---------- How we work ---------- */
+.tools .split img { aspect-ratio: 4/5; max-height: 640px; }
+.tool { border-left: 3px solid var(--sea); padding: .2rem 0 .2rem 1rem; margin: 1.4rem 0; }
+.tool h3 { margin: 0 0 .2rem; }
+.tool p { margin: 0; color: var(--ink-soft); }
+
+.tool-photos { display: grid; gap: 1rem; }
+.tool-photos img { width: 100%; object-fit: cover; border-radius: 6px; }
+.tools .tool-photos img { aspect-ratio: 3/2; max-height: none; }
+
+/* ---------- Publications ---------- */
+.pubs { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1rem; }
+.pubs li { background: #fff; border-radius: 8px; padding: 1.1rem 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.pubs p { margin: 0; }
+.pub-title { font-weight: 600; line-height: 1.35; }
+.pub-title a { color: var(--sea-dark); text-decoration: none; }
+.pub-title a:hover { text-decoration: underline; }
+.pub-authors { color: var(--ink-soft); font-size: .85rem; margin-top: .45rem !important; line-height: 1.45; }
+.pub-meta { font-size: .85rem; margin-top: .35rem !important; color: var(--ink-soft); }
+h2.pubs-sub { margin-top: 3rem; }
+
+/* ---------- Funding & partners ---------- */
+.partners { display: flex; flex-wrap: wrap; gap: 2rem 3rem; align-items: center; margin-top: 1.5rem; }
+.partner img { height: 64px; width: auto; max-width: 200px; object-fit: contain; filter: grayscale(1); opacity: .85; transition: .2s; }
+.partner a:hover img { filter: none; opacity: 1; }
+
+/* ---------- Research focus list ---------- */
+.focus { list-style: none; counter-reset: f; padding: 0; margin: 1.5rem 0; }
+.focus li { counter-increment: f; position: relative; padding: 0 0 0 2.6rem; margin: 0 0 1rem; }
+.focus li::before { content: counter(f); position: absolute; left: 0; top: .05rem; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  background: var(--sea); color: #fff; font-weight: 700; font-size: .9rem; display: grid; place-items: center; }
+.focus strong { display: block; }
+.focus span { color: var(--ink-soft); }
+
+/* ---------- "Update your info" form links ---------- */
+.member-form { margin: 1.5rem 0 0; font-size: .9rem; }
+.member-form a { display: inline-flex; align-items: center; gap: .4rem; color: var(--ink-soft); text-decoration: none; }
+.member-form a:hover { color: var(--sea); text-decoration: underline; }
+footer .member-form { margin: .6rem 0 0; font-size: .8rem; }
+footer .member-form a { color: #c9d6d4; }
