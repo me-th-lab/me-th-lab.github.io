@@ -13,7 +13,7 @@ A one-page lab website hosted for free on GitHub Pages. You never need to touch 
    click your profile picture → **Your organizations** → **New organization** → choose **Free**.
    Name it something like `marine-ecology-technology-hub`. You can add Kyle and others as owners later.
 4. **Create the repository:** inside the organization, click **New repository**.
-   - Repository name: `marine-ecology-technology-hub.github.io` (use your organization's name + `.github.io`)
+   - Repository name: `me-th-lab.github.io` (use your organization's name + `.github.io`)
    - Choose **Public**
    - Click **Create repository**
 5. **Upload the files:** on the new empty repository page, click **uploading an existing file**.
